@@ -67,7 +67,7 @@ h1 { font-size: clamp(2.6rem, 5.1vw, 4.4rem); line-height: 1.01; }
   transform: translateX(-50%) scale(.8); transition: transform .9s var(--weg), opacity .6s; }
 .cover img { width: 100%; height: 100%; object-fit: cover; }
 .cover::after { content: ''; position: absolute; inset: 0; background: var(--flaeche); opacity: calc(var(--a) * .24); transition: opacity .6s; }
-.da .cover { transform: translateX(calc(-50% + var(--d) * 41%)) translateZ(calc(var(--a) * -170px)) rotateY(calc(var(--d) * -20deg)); }
+.da .cover { transform: translateX(calc(-50% + var(--d) * var(--weite, 41%))) translateZ(calc(var(--a) * -170px)) rotateY(calc(var(--d) * -20deg)); }
 
 /* Situationen */
 .finder { --ton: #5b7a69; }
@@ -272,6 +272,7 @@ dialog[open] { animation: fenster .45s var(--weg); }
   *, ::before, ::after { animation: none !important; transition: none !important; }
 }
 
+@media (min-width: 761px) and (max-width: 1240px) { .flow { --weite: 22%; } }
 @media (max-width: 1000px) {
   .nav-links { display: none; }
   .finder-in { grid-template-columns: minmax(0, 1fr); gap: 18px; }
